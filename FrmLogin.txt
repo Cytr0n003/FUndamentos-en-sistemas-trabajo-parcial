@@ -1,0 +1,76 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using Trabajo_Parial_FUSI.Entities;
+
+namespace Trabajo_Parial_FUSI
+{
+    public partial class FrmLogin : Form
+    {
+
+        public FrmLogin()
+        {
+            InitializeComponent();
+        }
+
+        private void FrmLogin_Load(object sender, EventArgs e)
+        {
+            tbContraseñaLogin.Clear();
+            tbCorreoLogin.Clear();
+        
+        }
+
+        private void btnInicioSesionLogin_Click(object sender, EventArgs e)
+        {
+            if(tbContraseñaLogin.Text=="" || tbCorreoLogin.Text == "")
+            {
+                MessageBox.Show("Debe de llenar todos los recuadros");
+                return;
+            }
+            string contra = tbContraseñaLogin.Text;
+            string correo=tbCorreoLogin.Text;
+            int correoconfirmado = 0;
+            int contraseñaconfirmada = 0;
+            foreach(Cliente c in Cliente.listaclientes)
+            {
+                if (c.Correo == correo)
+                {
+                    correoconfirmado++;
+
+                }
+            }
+            foreach(Cliente c in Cliente.listaclientes)
+            {
+                if ((c.Contraseña == contra)){
+                    contraseñaconfirmada++;
+                }
+            }
+            if(correoconfirmado==1 && contraseñaconfirmada == 1)
+            {
+                FrmMenuPrincipal frm = new FrmMenuPrincipal();
+                frm.ShowDialog();
+            }
+
+            else
+            {
+                MessageBox.Show("El correo o contraseña no se encuentran o se encuentran escritos de forma erronea");
+                return;
+            }
+
+
+            foreach (Cliente ce in Cliente.listaclientes)
+            {
+                if (ce.Correo == correo)
+                {
+                    Cliente.datosusados.Add(ce.IdCliente.ToString());
+                }
+            }
+        }
+    }
+}

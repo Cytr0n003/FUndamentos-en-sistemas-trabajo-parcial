@@ -1,0 +1,118 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using Trabajo_Parial_FUSI.Entities;
+
+namespace Trabajo_Parial_FUSI
+{
+    public partial class frmRegistro : Form
+    {
+        FrmLogin frm = new FrmLogin();
+        public frmRegistro()
+        {
+            InitializeComponent();
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            Form1 frm = new Form1(); 
+            frm.ShowDialog();
+        }
+
+        private void Registro_Load(object sender, EventArgs e)
+        {
+            tbApellidoMat.Clear();
+            tbApellidoPat.Clear();
+            tbContraseñaCliente.Clear(); 
+            tbCorreoCliente.Clear();    
+            tbDNI.Clear();  
+            tbLicencia.Clear();
+            tbNombreCliente.Clear();
+
+            cbSexo.Items.Add("Masculino");
+            cbSexo.Items.Add("Femenino");
+
+        }
+
+        private void label6_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnRegistrarCliente_Click(object sender, EventArgs e)
+        {
+            if(tbNombreCliente.Text =="" || tbLicencia.Text=="" || tbDNI.Text=="" || tbCorreoCliente.Text=="" || tbContraseñaCliente.Text==""|| tbApellidoPat.Text=="" || tbApellidoMat.Text=="")
+            {
+                MessageBox.Show("No debe de dejar espacios en blanco");
+                return;
+            }
+            if (cbSexo.SelectedIndex == -1)
+            {
+                MessageBox.Show("Debe de seleccionar un sexo");
+            }
+            if (tbDNI.Text.Length != 9)
+            {
+                MessageBox.Show("DNI mal colocado");
+                return;
+            }
+
+            string correo = tbCorreoCliente.Text;
+            foreach(Cliente co in Cliente.listaclientes)
+            {
+                if (co.Correo == correo)
+                {
+                    MessageBox.Show("El Correo ya ha sido regtistrado");
+                }
+            }
+
+            DateTime fechaVencimiento;
+
+            if (!DateTime.TryParse(tbVencimiento.Text, out fechaVencimiento))
+            {
+                MessageBox.Show("Por favor, ingrese una fecha de vencimiento válida (Formato: dd/mm/aaaa)");
+                tbVencimiento.Focus();
+                return;
+            }
+
+            if (fechaVencimiento < DateTime.Today)
+            {
+                MessageBox.Show("No se puede registrar: La licencia de conducir ha vencido.");
+                return;
+            }
+
+            Cliente c = new Cliente();
+            c.Correo = tbCorreoCliente.Text;
+            c.Contraseña = tbContraseñaCliente.Text;
+            c.Nombre = tbNombreCliente.Text;
+            c.Apellido_Mat = tbApellidoMat.Text;
+            c.Numero_Licencia=tbLicencia.Text;
+            c.Sexo = cbSexo.Text;
+            c.Apellido_pat = tbApellidoPat.Text;
+            c.Numero_DNI = tbDNI.Text;
+            c.IdCliente = Cliente.listaclientes.Count;
+
+            Cliente.listaclientes .Add(c);
+
+            tbApellidoMat.Clear();
+            tbApellidoPat.Clear();
+            tbContraseñaCliente.Clear();
+            tbCorreoCliente.Clear();
+            tbDNI.Clear();
+            tbLicencia.Clear();
+            tbNombreCliente.Clear();
+            cbSexo.SelectedIndex = -1;
+
+            MessageBox.Show("El Usuario Ha sido registrado");
+
+            Form1 form = new Form1();
+            form.ShowDialog();
+
+        }
+    }
+}

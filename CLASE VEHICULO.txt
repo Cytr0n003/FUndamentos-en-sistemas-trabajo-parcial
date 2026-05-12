@@ -1,0 +1,53 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Trabajo_Parial_FUSI.Entities
+{
+    public class Vehiculo 
+    {
+        public string Placa { get; set; }
+        public string Modelo { get; set; }
+        public string Color { get; set; }
+        public DateTime Año_Fab { get; set; }
+        public int Capacidad { get; set; }
+        public string Disponibilidad { get; set; }
+        public string Tipo_Combustible { get; set; }
+        public string Tipo_Uso { get; set; }
+
+        public Vehiculo()
+        {
+
+        }
+
+        public Vehiculo(string placa, string modelo, string color, DateTime año_Fab, int capacidad, string disponibilidad, string tipo_Combustible, string tipo_Uso)
+        {
+            Placa = placa;
+            Modelo = modelo;
+            Color = color;
+            Año_Fab = año_Fab;
+            Capacidad = capacidad;
+            Disponibilidad = disponibilidad;
+            Tipo_Combustible = tipo_Combustible;
+            Tipo_Uso = tipo_Uso;
+        }
+
+        public static List<Vehiculo> ListaVehiculos = new List<Vehiculo>()
+        {
+            // Los 2 originales que tenías
+            new Vehiculo("LA3456", "M3 GTR", "ROJO", new DateTime(2026, 5, 4), 4, "Disponible", "Gasolina", "Personal"),
+            new Vehiculo("AP9C89", "COROLLA - TOYOTA", "AMARILLO", new DateTime(2000, 7, 5), 4, "Disponible", "Gasolina", "Personal"),
+
+            new Vehiculo("F4R123", "YARIS - TOYOTA", "PLATA", new DateTime(2024, 1, 15), 5, "Disponible", "GNV", "Personal"),
+            new Vehiculo("T3L987", "HILUX - TOYOTA", "BLANCO", new DateTime(2023, 8, 20), 5, "Disponible", "Diésel", "Trabajo"),
+            new Vehiculo("B2X444", "TUCSON - HYUNDAI", "NEGRO", new DateTime(2025, 2, 10), 5, "Reservado", "Gasolina", "Turismo"),
+            new Vehiculo("C9A555", "SPORTAGE - KIA", "AZUL", new DateTime(2022, 11, 30), 5, "Disponible", "Gasolina", "Personal"),
+            new Vehiculo("W1R777", "RIO - KIA", "ROJO", new DateTime(2023, 4, 18), 5, "En mantenimiento", "GLP", "Personal"),
+            new Vehiculo("P8M222", "NAVARA - NISSAN", "GRIS", new DateTime(2024, 9, 25), 5, "Disponible", "Diésel", "Trabajo"),
+            new Vehiculo("X7P101", "H1 - HYUNDAI", "BLANCO", new DateTime(2021, 6, 12), 12, "Reservado", "Diésel", "Turismo"),
+            new Vehiculo("L5K888", "SENTRA - NISSAN", "NEGRO", new DateTime(2026, 1, 5), 5, "Disponible", "Gasolina", "Personal")
+        };
+    }
+}

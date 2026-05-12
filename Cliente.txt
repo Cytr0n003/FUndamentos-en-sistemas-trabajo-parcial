@@ -1,0 +1,47 @@
+﻿using Microsoft.SqlServer.Server;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Resources;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Trabajo_Parial_FUSI.Entities
+{
+    public class Cliente
+    {
+        public string Nombre {  get; set; }
+        public int IdCliente { get; set; }
+        public string Apellido_pat { get; set; }
+        public string Apellido_Mat { get; set; }
+        public string Sexo { get; set; }
+        public string Correo { get;set; }
+        public int Telefono { get; set; }
+        public string Contraseña { get; set; }
+        public string Numero_DNI {  get; set; }
+        public string Numero_Licencia { get; set; }
+        public List<Solicitud> Solicitudes { get; set; }
+        public Cliente()
+        {   
+            List<Solicitud> Solicitudes = new List<Solicitud>();
+        }
+        public Cliente(string nombre, int idcliente, string apellido_mat, string apellido_pat, string sexo, string correo, int telefono, string contraseña)
+        {
+            Nombre = nombre;
+            IdCliente = idcliente;
+            Apellido_Mat = apellido_mat;
+            Apellido_pat = apellido_pat;
+            Sexo = sexo;    
+            Correo = correo;    
+            Telefono = telefono;
+            Contraseña = contraseña;
+            List<Solicitud> Solicitudes = new List<Solicitud>();
+        }
+
+        public static List<Cliente> listaclientes = new List<Cliente>();
+        public static List<string> datosusados= new List<string>();
+    }
+
+
+
+}

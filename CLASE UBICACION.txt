@@ -1,0 +1,57 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Trabajo_Parial_FUSI.Entities
+{
+    internal class Ubicacion
+    {
+        public int IdUbicacion { get; set; }
+        public string NombreLocal { get; set; }
+        public string NombreVia { get; set; }
+        public string Ubigeo { get; set; }
+        public string NombreZona { get; set; }
+
+        public int NumeroCalle { get; set; }
+        public string CorreLocal { get; set; }
+        public int TelefonoLocal { get; set; }
+
+        public Ubicacion() {
+            
+
+
+        }
+
+        public Ubicacion(int idubicacion, string nombrelocal, string nombrevia, string ubigeo, string nombrezona, int numerocalle, string correolocal, int telfonolocal)
+        {
+
+            IdUbicacion = idubicacion;
+            NombreLocal = nombrelocal;
+            NombreVia = nombrevia;
+            Ubigeo = ubigeo;
+            NombreZona = nombrezona;
+            NumeroCalle = numerocalle;
+            CorreLocal = correolocal;
+            TelefonoLocal = telfonolocal;
+
+        }
+
+        public static List<Ubicacion> Ubicaciones = new List<Ubicacion>()
+        {
+            // Sede Principal 
+            new Ubicacion(1, "Sede San Miguel", "Av. La Marina", "150136", "Zona Comercial", 2500, "sanmiguel@rutasegura.com", 987654321),
+
+            // Sede Callao (Ideal para alquileres desde el aeropuerto)
+            new Ubicacion(2, "Sede Callao", "Av. Elmer Faucett", "070101", "Zona Aeropuerto", 3100, "callao@rutasegura.com", 987111222),
+
+            // Sede Miraflores (Céntrica, por el Parque Kennedy)
+            new Ubicacion(3, "Sede Miraflores", "Av. José Pardo", "150122", "Centro Turístico", 450, "miraflores@rutasegura.com", 987333444),
+
+            // Sede Lima Norte (Por Mega Plaza)
+            new Ubicacion(4, "Sede Independencia", "Av. Alfredo Mendiola", "150115", "Zona Norte", 3698, "norte@rutasegura.com", 987555666)
+        };
+
+    }
+}

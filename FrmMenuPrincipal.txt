@@ -1,0 +1,60 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using Trabajo_Parial_FUSI.Entities;
+
+namespace Trabajo_Parial_FUSI
+{
+    public partial class FrmMenuPrincipal : Form
+    {
+        public FrmMenuPrincipal()
+        {
+            InitializeComponent();
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnRegistro_Click(object sender, EventArgs e)
+        {
+            FrmReserva frm = new FrmReserva();
+            frm.ShowDialog();
+        }
+
+        private void FrmMenuPrincipal_Load(object sender, EventArgs e)
+        {
+            foreach(Cliente ce in Cliente.listaclientes)
+
+            {
+                if (Cliente.datosusados.Count == 0)
+                {
+                    ListaRegistros.Items.Add("El usuariio aun no tiene ni un registro");
+                }
+                else
+                {
+                    if (ce.IdCliente.ToString() == Cliente.datosusados[0])
+                    {
+                        ListaRegistros.DataSource = ce.Solicitudes;
+                    }
+                }
+
+            }
+        }   
+
+        private void btnSalir_Click(object sender, EventArgs e)
+        {
+            Form1 form = new Form1();
+            form.ShowDialog();
+        }
+
+
+    }
+}

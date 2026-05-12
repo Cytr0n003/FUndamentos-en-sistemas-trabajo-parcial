@@ -1,0 +1,224 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using Trabajo_Parial_FUSI.Entities;
+
+namespace Trabajo_Parial_FUSI
+{
+    public partial class FrmReserva : Form
+    {
+        public FrmReserva()
+        {
+            InitializeComponent();
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+        private void FrmReserva_Load(object sender, EventArgs e)
+        {
+            tbFechaFinal.Clear();
+            tbFechaInicio.Clear();
+            tbPrecio.Clear();
+            cbLugar.Items.Clear();
+            cbVehiculo.Items.Clear();
+
+            for (int i = 0; i < Vehiculo.ListaVehiculos.Count; i++)
+            {
+                cbVehiculo.Items.Add(Vehiculo.ListaVehiculos[i].Placa + "" + Vehiculo.ListaVehiculos[i].Modelo);
+            }
+
+            for(int i=0; i < Ubicacion.Ubicaciones.Count; i++)
+            {
+                cbLugar.Items.Add(Ubicacion.Ubicaciones[i].NombreLocal + "" + Ubicacion.Ubicaciones[i].IdUbicacion);
+            }
+        }
+        private void btnRealizarReserva_Click(object sender, EventArgs e)
+        {
+            if (tbFechaInicio.Text == "" || tbFechaFinal.Text == "")
+            {
+                MessageBox.Show("Debe de llenar todos los espacios de los recuadros para realizar la reserva");
+                return;
+            }
+
+            if(cbLugar.SelectedIndex==-1 || cbVehiculo.SelectedIndex == -1)
+            {
+                MessageBox.Show("Debe de seleccionar algun dato para que pueda realizar la reserva");
+                return;
+            }
+
+            string vehiculo = cbVehiculo.Text;
+            string[] datosvehiculo = vehiculo.Split(' ');
+            string placa = datosvehiculo[0];
+
+            foreach(Vehiculo va in Vehiculo.ListaVehiculos)
+            {
+                if (va.Placa == placa)
+                {
+                    string tipo = va.Tipo_Uso;
+                    tbTipo.Text = tipo;
+                    if(va.Disponibilidad=="En mantenimiento" || va.Disponibilidad == "Reservado")
+                    {
+                        MessageBox.Show("Lo sentimos, este vehiculo ya ha sido reservado");
+                        return;
+                    }
+                }
+
+            }
+
+            TimeSpan diferencia = DateTime.Parse(tbFechaFinal.Text) - DateTime.Parse(tbFechaInicio.Text);
+            int totalDias = diferencia.Days;
+  
+            if (totalDias == 0)
+            {
+                MessageBox.Show("el tiempo de dias reservado es de 0 dias");
+                return;
+            }
+
+            switch (tbTipo.Text)
+            {
+                case "DEPORTIVO": tbPrecio.Text = "20.0"; break;
+                case "CASUAL": tbPrecio.Text = "15.5";break;
+                case "TURISMO": tbPrecio.Text = "30.0";break;
+            }
+
+            double precio = double.Parse(tbPrecio.Text) * totalDias;
+            Solicitud solicitud=new Solicitud();
+            solicitud.Precio = precio;
+            string ubicacion = cbLugar.Text;
+            string[] datosubicacion = ubicacion.Split(' ');
+            string idubicacion = datosubicacion[1];
+
+            foreach(Ubicacion ub in Ubicacion.Ubicaciones)
+            {
+                if (ub.IdUbicacion == int.Parse(idubicacion))
+                {
+                    solicitud.Ubicacion = ub;
+                }
+            }
+
+            foreach (Vehiculo ve in Vehiculo.ListaVehiculos)
+            {
+                if (ve.Placa==placa)
+                {
+                    ve.Disponibilidad = "No disponible";
+                    solicitud.Vehiculo = ve;
+                }
+            }
+            solicitud.Fecha_Final = DateTime.Parse(tbFechaFinal.Text);
+            solicitud.Fecha_Inicio = DateTime.Parse(tbFechaInicio.Text);
+            solicitud.EstadoSolicitud = "Reservado";
+            foreach(Cliente ce in Cliente.listaclientes)
+            {
+                if (ce.IdCliente.ToString() == Cliente.datosusados[0])
+                {
+                    ce.Solicitudes.Add(solicitud);
+                }
+            }
+
+            MessageBox.Show("Su solicitud ha sido aprobada con exito");
+
+        }
+
+        private void chart1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnGenerarReporte_Click(object sender, EventArgs e)
+        {
+
+            chartDisponibilidad.Series.Clear();
+
+
+            var serie = chartDisponibilidad.Series.Add("Disponibilidad");
+            serie.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Pie;
+
+
+            serie.IsValueShownAsLabel = true;
+
+
+            int disponibles = Vehiculo.ListaVehiculos.Count(v => v.Disponibilidad == "Disponible");
+            int reservados = Vehiculo.ListaVehiculos.Count(v => v.Disponibilidad == "Reservado");
+            int mantenimiento = Vehiculo.ListaVehiculos.Count(v => v.Disponibilidad == "En mantenimiento");
+
+            if (disponibles > 0)
+                serie.Points.AddXY("Disponibles", disponibles);
+
+            if (reservados > 0)
+                serie.Points.AddXY("Reservados", reservados);
+
+            if (mantenimiento > 0)
+                serie.Points.AddXY("En Mantenimiento", mantenimiento);
+        }
+
+        private void tbPrecio_TextChanged(object sender, EventArgs e)
+        {
+        }
+
+        private void cbVehiculo_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cbVehiculo.SelectedIndex == -1)
+                return;
+
+            string vehiculo = cbVehiculo.Text;
+            string[] datosvehiculo = vehiculo.Split(' ');
+
+            string placa = datosvehiculo[0];
+
+            foreach (Vehiculo va in Vehiculo.ListaVehiculos)
+            {
+                if (va.Placa == placa)
+                {
+                    tbTipo.Text = va.Tipo_Uso;
+
+                    double precioBase = 0;
+
+                    switch (va.Tipo_Uso)
+                    {
+                        case "DEPORTIVO":
+                            precioBase = 20.0;
+                            break;
+
+                        case "CASUAL":
+                            precioBase = 15.5;
+                            break;
+
+                        case "TURISMO":
+                            precioBase = 30.0;
+                            break;
+                    }
+                    if (tbFechaInicio.Text != "" && tbFechaFinal.Text != "")
+                    {
+                        DateTime inicio = DateTime.Parse(tbFechaInicio.Text);
+                        DateTime fin = DateTime.Parse(tbFechaFinal.Text);
+                        TimeSpan diferencia = fin - inicio;
+                        int totalDias = diferencia.Days;
+                        if (totalDias > 0)
+                        {
+                            double precioFinal = precioBase * totalDias;
+
+                            tbPrecio.Text = precioFinal.ToString();
+                        }
+                        else
+                        {
+                            tbPrecio.Text = "0";
+                        }
+                    }
+
+                    break;
+                }
+            }
+
+        }
+        
+    }
+    
+}
